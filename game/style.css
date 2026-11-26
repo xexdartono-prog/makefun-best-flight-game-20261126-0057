@@ -1,0 +1,51 @@
+/* Lintas Langit page frame: one full-window canvas, nothing else to load. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0b1c2c;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, #173a55 0%, #0b1c2c 70%);
+}
+
+#sky {
+  display: block;
+  width: min(100vw, 160vh);
+  height: auto;
+  max-height: 100vh;
+  background: #79b5d9;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  cursor: crosshair;
+}
+
+#fallback {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(6, 24, 38, 0.72);
+  color: #cfe8f7;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+#stage.playing #fallback {
+  display: none;
+}
